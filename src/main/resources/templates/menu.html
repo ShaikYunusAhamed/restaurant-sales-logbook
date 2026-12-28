@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu · Chicken Shawarma Nights Logbook</title>
+    <link rel="stylesheet" th:href="@{/style.css}" href="/style.css">
+
+    <style>
+        .page-menu .menu-section {
+            margin-bottom: 26px;
+        }
+
+        .page-menu .menu-section > h2 {
+            margin-bottom: 10px;
+        }
+
+        .page-menu .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .page-menu .menu-grid .panel {
+            min-width: 0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .page-menu .item-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .page-menu .item-heading h3 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .page-menu .availability {
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: #e1efe4;
+            color: #24553d;
+            font-size: 0.8rem;
+            font-weight: 650;
+        }
+
+        .page-menu .availability.off {
+            background: #eee6df;
+            color: #674b3b;
+        }
+
+        .page-menu .menu-fields {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 12px;
+        }
+
+        .page-menu .menu-fields label:not(.choice) {
+            display: grid;
+            gap: 4px;
+            flex: 1 1 135px;
+            min-width: 0;
+        }
+
+        .page-menu .menu-fields input:not([type="checkbox"]),
+        .page-menu .menu-fields select {
+            width: 100%;
+            min-width: 0;
+            min-height: 44px;
+            padding: 8px 10px;
+            border: 1px solid #bbc7bc;
+            border-radius: 8px;
+            background: #fffefa;
+            color: #292622;
+            font: inherit;
+        }
+
+        .page-menu .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .page-menu .card-actions form {
+            margin: 0;
+        }
+
+        .page-menu .delete-item {
+            border: 1px solid #d9a7a6;
+            background: #f8e7e5;
+            color: #842f35;
+            font-weight: 650;
+        }
+
+        .page-menu .delete-item:hover {
+            background: #f1d6d3;
+        }
+
+        .page-menu .empty-category {
+            margin: 0;
+            color: #d3ccbf;
+        }
+
+        .page-menu #status:not(:empty) {
+            background: #24553d;
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            .page-menu .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="logbook-page page-menu">
+<header>
+    <strong class="shop-brand">
+        <span class="shop-name">Chicken Shawarma Nights</span>
+        <span class="shop-label"><span class="brand-slash">/</span> Logbook</span>
+    </strong>
+
+    <nav aria-label="Shop">
+        <a th:href="@{/}" class="nav-counter">Counter</a>
+        <a th:href="@{/reports}" class="nav-reports">Reports</a>
+        <a th:href="@{/menu}" class="nav-menu" aria-current="page">Menu</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="sign-out">Sign out</button>
+        </form>
+    </nav>
+</header>
+
+<main>
+    <h1>Menu</h1>
+    <p id="status" role="status" th:if="${message}" th:text="${message}"></p>
+
+    <section class="menu-section" th:each="group : ${groups}">
+        <div class="category-heading">
+            <h2 th:text="${group.key}"></h2>
+
+            <div class="category-actions" th:if="${group.key != 'Uncategorized'}">
+
+                <form method="post" th:action="@{/menu/categories/move}">
+                    <input type="hidden" name="name" th:value="${group.key}">
+
+                    <button type="submit"
+                            name="direction"
+                            value="up"
+                            class="move-category"
+                            th:disabled="${group.key == categories[0]}"
+                            th:attr="aria-label=|Move ${group.key} up|">
+                        ↑ Up
+                    </button>
+
+                    <button type="submit"
+                            name="direction"
+                            value="down"
+                            class="move-category"
+                            th:disabled="${group.key == categories[categories.size() - 1]}"
+                            th:attr="aria-label=|Move ${group.key} down|">
+                        ↓ Down
+                    </button>
+                </form>
+
+                <form method="post" th:action="@{/menu/categories/delete}">
+                    <input type="hidden" name="name" th:value="${group.key}">
+                    <button type="submit"
+                            class="delete-category"
+                            th:attr="aria-label=|Delete ${group.key} category|">
+                        Delete category
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+        <p class="empty-category" th:if="${#lists.isEmpty(group.value)}">
+            No items in this category yet.
+        </p>
+
+        <div class="menu-grid">
+            <article class="panel" th:each="item : ${group.value}">
+                <div class="item-heading">
+                    <h3 th:text="${item.name}"></h3>
+                    <span class="availability"
+                          th:classappend="${!item.available} ? 'off'"
+                          th:text="${item.available} ? 'Available' : 'Unavailable'">
+                    </span>
+                </div>
+
+                <form class="menu-fields"
+                      th:id="|edit-item-${item.id}|"
+                      th:action="@{/menu/items/{id}(id=${item.id})}"
+                      method="post">
+
+                    <label>
+                        Price (₹)
+                        <input name="price" type="number"
+                               min="0.01" max="99999999.99" step="0.01"
+                               th:value="${item.price}" required>
+                    </label>
+
+                    <label>
+                        Category
+                        <select name="category">
+                            <option value="" th:selected="${item.category == null}">
+                                Uncategorized
+                            </option>
+                            <option th:each="category : ${categories}"
+                                    th:value="${category}"
+                                    th:text="${category}"
+                                    th:selected="${category == item.category}">
+                            </option>
+                        </select>
+                    </label>
+
+                    <label class="choice">
+                        <input type="checkbox" name="available" value="true"
+                               th:checked="${item.available}">
+                        Available
+                    </label>
+                </form>
+
+                <div class="card-actions">
+                    <button type="submit" class="primary"
+                            th:attr="form=|edit-item-${item.id}|">
+                        Save changes
+                    </button>
+
+                    <form th:action="@{/menu/items/{id}/delete(id=${item.id})}"
+                          method="post">
+                        <button type="submit" class="delete-item"
+                                th:attr="aria-label=|Delete ${item.name}|">
+                            Delete item
+                        </button>
+                    </form>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Create category</h2>
+
+        <form class="menu-fields" method="post" th:action="@{/menu/categories}">
+            <label>
+                Category name
+                <input name="name" type="text" maxlength="60"
+                       placeholder="e.g. Beverages" required>
+            </label>
+            <button type="submit">Create category</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Add item</h2>
+
+        <form class="menu-fields" method="post" th:action="@{/menu/items}">
+            <label>
+                Item name
+                <input name="name" type="text" maxlength="100"
+                       placeholder="e.g. Chicken Shawarma" required>
+            </label>
+
+            <label>
+                Category
+                <select name="category" required>
+                    <option value="">Choose category</option>
+                    <option th:each="category : ${categories}"
+                            th:value="${category}" th:text="${category}">
+                    </option>
+                </select>
+            </label>
+
+            <label>
+                Price (₹)
+                <input name="price" type="number"
+                       min="0.01" max="99999999.99" step="0.01" required>
+            </label>
+
+            <label class="choice">
+                <input type="checkbox" name="available" value="true" checked>
+                Available
+            </label>
+
+            <button type="submit" class="primary">Add item</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

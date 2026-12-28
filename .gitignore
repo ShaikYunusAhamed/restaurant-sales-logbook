@@ -1,0 +1,17 @@
+# IntelliJ settings, including local and shared run configurations
+.idea/
+.run/
+*.iml
+
+# Compiled Maven output
+target/
+
+# Local credentials
+.env
+.env.*
+
+# Local HTTPS certificates and private keys
+*.pem
+*.p12
+*.pfx
+*.jks

@@ -1,0 +1,1173 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Special+Gothic+Expanded+One&family=Unbounded:wght@200..900&display=swap');
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#f5f3ed;
+    font-family:'DM Sans';
+    color:black;
+}
+
+header,main{
+    max-width:1080px;
+    margin:auto;
+    padding:18px clamp(16px,4vw,48px);
+}
+header,.sum,nav,.quantity,.item-form{
+    display:flex;
+    align-items:center;gap:10px;
+    flex-wrap:wrap
+}
+header,.sum{
+    justify-content:space-between;
+}
+header{
+    border-bottom:1px solid #d7d9cf;
+}
+header strong{
+    font-size:20px;
+}
+header span{
+    color:#967641
+}
+a,summary{
+    color:#235d43
+}
+nav a,summary{
+    display:inline-flex;
+    min-height:44px;
+    align-items:center;
+    padding:0 10px;
+}
+nav a.active{
+    background:#dae8dc;
+    border-radius:8px;
+}
+h1{
+    font-size:clamp(32px,5vw,52px);
+    letter-spacing:-.04em;
+    margin:12px 0 20px;
+}h2{
+    font-size:21px;
+    margin:0 0 14px;
+}
+.panel{
+background:#fffefa;border:1px solid #d9ddd3;border-radius:14px;padding:20px;margin-bottom:14px
+}
+.columns{
+display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start
+}
+.tiles,.stats{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
+}
+.tile{
+text-align:left;min-height:92px
+}
+.tile strong,.tile span,.stats strong,label:not(.choice){display:block}
+.stats{
+grid-template-columns:repeat(4,1fr);margin-top:20px
+}
+.stats strong{font-size:24px}
+button,input{
+    font:inherit;
+}
+button, input:not([type=radio]):not([type=checkbox]){
+    min-height:46px;
+    border:1px solid #bbc7bc;
+    border-radius:8px;
+    padding:8px 12px;
+}
+button{
+cursor:pointer;background:#edf2e9;color:#213d2d
+}
+button:disabled{
+opacity:.55;cursor:default
+}
+.primary{
+background:#225638;color:white;border:0;font-weight:700
+}#record,.login .primary{width:100%;margin-top:12px
+}
+.choice{
+display:inline-flex;align-items:center;min-height:46px;padding:4px 10px;cursor:pointer
+}
+fieldset{
+border:1px solid #d6dcd2;border-radius:8px}.item-form{align-items:end}
+.item-form input:not([type=checkbox]),.login input{display:block;width:100%}
+.login{max-width:380px}.login label{margin-bottom:12px}
+.cart-row{border-bottom:1px solid #ddd;padding:10px 0}.
+quantity{margin-top:5px}.quantity button{min-width:44px}.sum{font-size:19px}
+.panel{overflow-wrap:anywhere}
+summary{cursor:pointer;text-decoration:underline}#status:not(:empty){padding:12px;background:#e1ecde;border-radius:8px}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+header{gap:4px}nav{gap:2px}.item-form label:not(.choice){width:100%}}
+
+
+/* Enlarge the heading, card, fields, and button together on desktop. */
+@media (min-width: 640px) and (min-height: 560px) {
+    .login-group {
+        scale: 1.1;
+    }
+}
+
+.login-group h1 {
+    margin-bottom: 0.45em;
+    color: #fff8ed;
+    text-shadow: 0 2px 12px rgb(30 15 5 / 55%);
+}
+
+.login-group .panel login {
+    background: rgb(255 246 231 / 90%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgb(255 232 198 / 65%);
+    box-shadow: 0 12px 36px rgb(22 12 4 / 28%);
+    color: #30261f;
+}
+
+.panel login input:is([name="username"], [type="password"]) {
+    background-color: #fffdf8;
+    border: 1px solid #b8aa97;
+}
+
+.panel login input:focus-visible {
+    outline: 2px solid #24583e;
+    outline-offset: 2px;
+}
+
+body.logbook-page {
+    --page-gutter: clamp(16px, 3vw, 48px);
+    min-height: 100vh;
+    background: #211f1d;
+    color: #f7f2e9;
+}
+
+/* Give the header and all three pages the same usable width. */
+.logbook-page header,
+.logbook-page main {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+}
+
+.logbook-page header {
+    padding-block: 14px;
+    background: #292623;
+    border-bottom: 1px solid #443e38;
+}
+
+.logbook-page main {
+    padding-block: clamp(18px, 2.5vw, 36px);
+}
+
+.logbook-page header span {
+    color: #d2a76b;
+}
+
+/* Counter, Reports, and Menu navigation */
+.logbook-page nav {
+    gap: 8px;
+}
+
+.logbook-page nav a {
+    padding-inline: 14px;
+    border-radius: 8px;
+    color: var(--link-color, #f7f2e9);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+}
+
+.logbook-page .nav-counter { --link-color: #9ce1bc; }
+.logbook-page .nav-reports { --link-color: #a9ccff; }
+.logbook-page .nav-menu    { --link-color: #f3c488; }
+
+.logbook-page nav a:hover,
+.logbook-page nav a.active,
+.logbook-page nav a[aria-current="page"] {
+    background: #413b35;
+}
+
+.logbook-page .sign-out {
+    padding-inline: 18px;
+    border: 1px solid #c15050;
+    border-radius: 8px;
+    background: #a92f35;
+    color: white;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.logbook-page .sign-out:hover {
+    background: #92272d;
+}
+
+.logbook-page nav a:focus-visible,
+.logbook-page .sign-out:focus-visible {
+    outline: 2px solid #fff0d6;
+    outline-offset: 3px;
+}
+
+/* Light work surfaces on the charcoal page */
+.logbook-page .panel {
+    background: #faf7f0;
+    color: #25231f;
+    border-color: #dcd5c9;
+    padding: clamp(16px, 1.8vw, 28px);
+}
+
+.logbook-page .columns {
+    gap: clamp(14px, 1.5vw, 24px);
+}
+
+@media (min-width: 701px) {
+    .logbook-page .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .logbook-page header {
+        gap: 8px;
+    }
+
+    .logbook-page nav {
+        width: 100%;
+        gap: 4px;
+    }
+
+    .logbook-page nav a {
+        padding-inline: 10px;
+    }
+}
+
+/* Slightly wider content across all three pages */
+body.logbook-page {
+    --page-gutter: clamp(14px, 2vw, 32px);
+}
+
+/* Short gold underline beneath the Counter heading */
+.page-counter main h1::after,
+.page-reports main h1::after,
+.page-menu main h1::after{
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 3px;
+    background: #e8b66e;
+}
+
+/* Navigation: a line grows underneath the hovered label */
+.logbook-page nav a {
+    position: relative;
+    text-decoration: none;
+}
+
+.logbook-page nav a:hover {
+    background: transparent;
+}
+
+.logbook-page nav a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 6px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+}
+
+.logbook-page nav a:hover::after,
+.logbook-page nav a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* The page currently open gets a white tab and dark text */
+.page-counter nav a.nav-counter,
+.page-reports nav a.nav-reports,
+.page-menu nav a.nav-menu {
+    background: #fffaf2;
+    color: #292622;
+    border-radius: 8px;
+}
+
+/* One red Sign out button */
+.logbook-page button.sign-out {
+    background: #aa3339;
+    color: #fff;
+    border: 1px solid #c25257;
+    border-radius: 9px;
+    padding-inline: 16px;
+}
+
+.logbook-page button.sign-out:hover {
+    background: #922b31;
+}
+
+/* Menu item buttons */
+.page-counter .tile {
+    padding: 16px;
+    border: 1px solid #c7d3c6;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f5f8f1, #e5eee1);
+    color: #203e2c;
+    box-shadow: 0 2px 4px rgb(32 52 36 / 6%);
+    transition: transform 150ms ease, box-shadow 150ms ease,
+                border-color 150ms ease;
+}
+
+.page-counter .tile span {
+    margin-top: 4px;
+    color: #49634d;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+    .page-counter .tile:hover {
+        transform: translateY(-4px);
+        border-color: #81a084;
+        box-shadow: 0 7px 14px rgb(32 52 36 / 13%);
+    }
+}
+
+/* A small press confirms the click or phone tap */
+.page-counter .tile:active {
+    transform: scale(0.98);
+    box-shadow: none;
+}
+
+/* Current sale: quantity controls and Record sale */
+.page-counter .quantity {
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.page-counter .quantity button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #c4d1c4;
+    border-radius: 9px;
+    background: #edf3e9;
+    color: #244b32;
+    font-weight: 650;
+}
+
+.page-counter .quantity button:hover {
+    background: #dce9d9;
+}
+
+.page-counter .quantity .remove-item {
+    color: #90353a;
+    background: #f9eae7;
+    border-color: #e5c1bd;
+}
+
+.page-counter .quantity .remove-item:hover {
+    background: #f3d9d5;
+}
+
+.page-counter #record {
+    min-height: 48px;
+    border: 0;
+    border-radius: 10px;
+    background: #275c40;
+    color: white;
+    font-weight: 700;
+}
+
+.page-counter #record:enabled:hover {
+    background: #1d4932;
+}
+
+.page-counter .quantity button:active,
+.page-counter #record:enabled:active {
+    transform: translateY(1px);
+}
+
+.page-counter .tile:focus-visible,
+.page-counter .quantity button:focus-visible,
+.page-counter #record:focus-visible {
+    outline: 3px solid #49774f;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logbook-page nav a::after,
+    .page-counter .tile {
+        transition: none;
+    }
+
+    .page-counter .tile:hover,
+    .page-counter .tile:active,
+    .page-counter .quantity button:active,
+    .page-counter #record:enabled:active {
+        transform: none;
+    }
+}
+
+.page-counter #status:not(:empty),
+.page-reports #status:not(:empty) {
+    background-color: #24553d;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Reports summary: Sales, Cash, UPI, Total */
+.page-reports .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.page-reports .stats .panel {
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--stat-bg);
+    color: var(--stat-ink);
+    border-color: var(--stat-edge);
+    border-left-width: 4px;
+}
+
+.page-reports .stat-sales {
+    --stat-bg: #e8f0fc;
+    --stat-ink: #244878;
+    --stat-edge: #759bd0;
+}
+
+.page-reports .stat-cash {
+    --stat-bg: #e5f2e8;
+    --stat-ink: #21593a;
+    --stat-edge: #71a784;
+}
+
+.page-reports .stat-upi {
+    --stat-bg: #f1eafa;
+    --stat-ink: #59377a;
+    --stat-edge: #ab8bc6;
+}
+
+.page-reports .stat-total {
+    --stat-bg: #fff0d7;
+    --stat-ink: #754510;
+    --stat-edge: #d49a49;
+}
+
+.page-reports .stats strong {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(22px, 2vw, 30px);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Order history: two cards per row */
+.page-reports .order-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.page-reports .order-grid .order-card {
+    min-width: 0;
+    margin: 0;
+    padding: 18px 20px;
+}
+
+/* Voided orders: red tint, dark red text, visible red edge */
+.page-reports .order-grid .order-card.is-voided {
+    background: #fbe5e3;
+    color: #702829;
+    border-color: #d78d89;
+    border-left: 4px solid #ac4144;
+}
+
+@media (max-width: 700px) {
+    .page-reports .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-reports .order-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* More space above and below Orders, Cash, UPI, and Total */
+.page-reports .stats .panel {
+    padding-block: 32px;
+}
+
+/* Three orders per row on wide screens */
+@media (min-width: 1000px) {
+    .page-reports .order-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.page-reports .order-card .receipt-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.page-reports .receipt-heading h3 {
+    margin: 0 0 4px;
+    line-height: 1.2;
+}
+
+.page-reports .receipt-heading .receipt-time {
+    display: block;
+    font-size: 0.85rem;
+}
+
+.page-reports .receipt-heading .receipt-payment {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    text-align: right;
+}
+
+.page-reports .receipt-payment .receipt-total {
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+.page-reports .receipt-payment .payment-badge {
+    margin: 0;
+}
+
+.page-reports .receipt-footer .delete-sale {
+    background: #a32f36;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+}
+
+.page-reports .receipt-footer .delete-sale:hover {
+    background: #86262c;
+}
+
+/* Space between the order details and the item table */
+.page-reports .order-card .receipt-heading {
+    margin-bottom: 24px;
+}
+
+/* Give every receipt the same three column positions */
+.page-reports .order-card .receipt-items {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.page-reports .order-card .receipt-items :is(th, td) {
+    text-align: left;
+    padding: 6px 8px 6px 0;
+    vertical-align: top;
+}
+
+.page-reports .order-card .receipt-items :is(th, td):first-child {
+    width: 2.6rem;
+}
+
+.page-reports .order-card .receipt-items :is(th, td):last-child {
+    width: 5.7rem;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.page-reports .order-card .receipt-qty {
+    padding-left: 0;
+    text-align: left;
+}
+
+/* Delete sale button */
+.page-reports .receipt-footer .delete-sale {
+    margin-top: 6px;
+    padding: 8px 15px;
+    border: 0;
+    border-radius: 8px;
+    background: #a32f36;
+    color: white;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.page-reports .receipt-footer .delete-sale:hover {
+    background: #86262c;
+}
+
+/* Report period colors */
+.page-reports nav[aria-label="Report period"] a[href$="TODAY"] {
+    --period-bg: #253e32;
+    --period-text: #b3edc8;
+}
+
+.page-reports nav[aria-label="Report period"] a[href$="WEEK"] {
+    --period-bg: #283a51;
+    --period-text: #bedaff;
+}
+
+.page-reports nav[aria-label="Report period"] a[href$="MONTH"] {
+    --period-bg: #403249;
+    --period-text: #efd0ff;
+}
+
+.page-reports nav[aria-label="Report period"] a {
+    color: var(--period-text);
+    background: var(--period-bg);
+    border-radius: 8px;
+}
+
+.page-reports nav[aria-label="Report period"] a.active {
+    color: var(--period-bg);
+    background: var(--period-text);
+    font-weight: 700;
+}
+
+.page-reports nav[aria-label="Report period"] a[href$="OVERALL"] {
+    --period-bg: #493b24;
+    --period-text: #ffdfa1;
+}
+
+.page-reports .report-dates {
+    margin-block: 18px;
+}
+
+.page-reports .date-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.page-reports .date-options a,
+.page-reports .future-day {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.page-reports .date-options a {
+    background: #35332e;
+    color: #f8efdf;
+    text-decoration: none;
+}
+
+.page-reports .date-options a:hover {
+    background: #49453c;
+}
+
+.page-reports .date-options a.chosen {
+    background: #ffe0a6;
+    color: #392a14;
+}
+
+.page-reports .future-day {
+    color: #a59f95;
+}
+
+.page-reports .month-history {
+    overflow-x: auto;
+    border-radius: 12px;
+    background: #faf7f0;
+    color: #292622;
+}
+
+.page-reports .month-history table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.page-reports .month-history th,
+.page-reports .month-history td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #ded8ca;
+    white-space: nowrap;
+}
+
+.page-reports .month-history a {
+    color: #24553d;
+    font-weight: 700;
+}
+
+.page-counter .counter-main {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+
+.category-shortcuts {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+    margin-bottom: 16px;
+}
+
+.category-shortcuts a {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border: 1px solid #565046;
+    border-radius: 20px;
+    background: #332f29;
+    color: #ffdfaa;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+.category-shortcuts a:hover {
+    background: #494136;
+}
+
+.counter-category {
+    margin-bottom: 24px;
+    scroll-margin-top: 16px;
+}
+
+.counter-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.counter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #faf7f0;
+    color: #292622;
+}
+
+.counter-item > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.counter-item strong,
+.counter-item span {
+    display: block;
+}
+
+.counter-item span {
+    color: #586354;
+    font-variant-numeric: tabular-nums;
+}
+
+.counter-item .counter-add {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 6px 15px;
+    color: #24553d;
+    background: #e5f1e5;
+    border: 1px solid #a8c5ae;
+    font-weight: 700;
+}
+
+.counter-add:active {
+    transform: scale(.96);
+}
+
+.cart-bar:not([hidden]) {
+    position: fixed;
+    z-index: 5;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(480px, calc(100% - 28px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px 10px 18px;
+    border: 1px solid #668a70;
+    border-radius: 14px;
+    background: #214c37;
+    color: white;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 30%);
+}
+
+#open-cart {
+    background: #fff6e5;
+    color: #233c2c;
+    font-weight: 700;
+}
+
+#cart-dialog {
+    box-sizing: border-box;
+    width: min(480px, calc(100% - 28px));
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding: 22px;
+    border: 0;
+    border-radius: 16px;
+    background: #faf7f0;
+    color: #292622;
+}
+
+#cart-dialog::backdrop {
+    background: rgb(12 16 13 / 65%);
+}
+
+.cart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cart-heading h2 {
+    margin: 0;
+}
+
+#cart-dialog .sum {
+    margin: 16px 0;
+}
+
+@media (max-width: 700px) {
+    .counter-items {
+        grid-template-columns: 1fr;
+    }
+
+    #cart-dialog {
+        width: 100%;
+        max-width: 100%;
+        margin: auto 0 0;
+        border-radius: 18px 18px 0 0;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+}
+
+.page-counter .counter-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.page-counter .counter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #d9cfbc;
+    border-left: 3px solid #c49a58;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #fffaf0, #f2eddf);
+    color: #292622;
+}
+
+.page-counter .counter-item strong {
+    display: block;
+    line-height: 1.25;
+}
+
+.page-counter .counter-item span {
+    display: block;
+    margin-top: 4px;
+    color: #5b6155;
+    font-variant-numeric: tabular-nums;
+}
+
+.page-counter .counter-item .counter-add {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid #28563d;
+    border-radius: 8px;
+    background: #28563d;
+    color: #fff;
+    font-weight: 700;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+@media (hover: hover) {
+    .page-counter .counter-add:enabled:hover {
+        background: #1d422e;
+    }
+}
+
+.page-counter .counter-add:enabled:active {
+    transform: scale(0.96);
+}
+
+@media (max-width: 950px) {
+    .page-counter .counter-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .page-counter .counter-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MENU PAGE — DESKTOP
+   The 3 in repeat(3, ...) controls how many item cards appear in each row.
+   Change gap to adjust the space between cards. */
+.page-menu .menu-section .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* CATEGORY HEADING
+   Places the category name on the left and Delete category on the right.
+   margin-bottom controls the space above the item cards. */
+.page-menu .category-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.page-menu .category-heading h2,
+.page-menu .category-heading form {
+    margin: 0;
+}
+
+/* DELETE CATEGORY BUTTON
+   These colors are for the button on the dark page background.
+   The separate Delete item buttons inside the cards keep their own style. */
+.page-menu .category-heading .delete-category {
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 1px solid #80534f;
+    border-radius: 8px;
+    background: #382927;
+    color: #ffd1c9;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.page-menu .delete-category:hover {
+    background: #4b302e;
+}
+
+.page-menu .delete-category:focus-visible {
+    outline: 2px solid #ffdbaf;
+    outline-offset: 3px;
+}
+
+/* TABLETS AND SMALL LAPTOPS
+   Two columns give the price field and category dropdown room to fit. */
+@media (max-width: 1100px) {
+    .page-menu .menu-section .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* PHONES
+   One full-width card keeps the controls comfortable to tap. */
+@media (max-width: 700px) {
+    .page-menu .menu-section .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* MENU CATEGORY ACTIONS
+   Keeps Up, Down, and Delete category together beside the heading.
+   Increase gap for more space between the move controls and Delete. */
+.page-menu .category-actions,
+.page-menu .category-actions form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+}
+
+/* UP AND DOWN BUTTONS
+   The warm neutral colors distinguish ordering controls from red Delete.
+   min-height controls the tap target on phones. */
+.page-menu .category-actions .move-category {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid #665b49;
+    border-radius: 8px;
+    background: #353129;
+    color: #f7dfb5;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Hover applies only when the category can move in that direction. */
+.page-menu .move-category:enabled:hover {
+    background: #494136;
+}
+
+/* Dim Up for the first category and Down for the last category. */
+.page-menu .move-category:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Menu item cards: top and bottom padding only.
+   Use 16px for a slightly shorter card, or 18px for a subtler change. */
+.page-menu .menu-section .menu-grid .panel {
+    padding-block: 14px;
+}
+
+/* MOBILE HEADER — applies to screens up to 700px wide. */
+@media (max-width: 700px) {
+
+    /* Stack the shop name above the navigation.
+       Adjust row-gap to change the space between the two rows. */
+    .logbook-page header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 8px;
+        padding: 12px clamp(10px, 3vw, 18px);
+    }
+
+    /* Row 1: keep the full shop name on one line.
+       The font scales down slightly on narrower phones. */
+    .logbook-page header > strong {
+        display: block;
+        font-size: clamp(1rem, 4.5vw, 1.25rem);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow-x: auto;
+    }
+
+    /* Row 2: keep all four controls together.
+       On unusually narrow screens or at high zoom, the row can scroll. */
+    .logbook-page header > nav {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: clamp(3px, 1vw, 8px);
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        padding-block: 3px;
+    }
+
+    /* Keep each label intact, including the two words in "Sign out". */
+    .logbook-page header > nav > a,
+    .logbook-page header > nav > form {
+        flex: 0 0 auto;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    /* Reduce side padding on phones; keep buttons tall enough to tap.
+       Change 44px to adjust tap height. */
+    .logbook-page header > nav > a,
+    .logbook-page header > nav button.sign-out {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 clamp(6px, 1.8vw, 12px);
+        font-size: clamp(0.875rem, 3.7vw, 1rem);
+        line-height: 1.2;
+    }
+}
+
+/* BRAND COLORS — the earlier "header span" rule colors every span.
+   Keep the restaurant name and Logbook in the header's text color. */
+.logbook-page header .shop-name,
+.logbook-page header .shop-label {
+    color: inherit;
+}
+
+.logbook-page header .brand-slash {
+    color: #d2a76b;
+}
+
+@media (max-width: 700px) {
+
+    /* MOBILE HEADER EDGES — both rows share these side margins.
+       Increase 12px if you want more space against the screen edges. */
+    .logbook-page header {
+        padding-inline: 12px;
+    }
+
+    /* FIRST ROW — restaurant name on the left, / Logbook on the right. */
+    .logbook-page header > .shop-brand {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* A longer restaurant name stays on one line.
+       Swipe the name horizontally if it exceeds the available space. */
+    .logbook-page header .shop-name {
+        min-width: 0;
+        white-space: nowrap;
+        overflow-x: auto;
+    }
+
+    .logbook-page header .shop-label {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    /* SECOND ROW — Counter and Sign out line up with the outer edges
+       of the heading. The two middle links share the remaining space. */
+    .logbook-page header > nav {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+}
+
+
+/* Menu item cards on all screen sizes.
+   When Available wraps below Price and Category, leave 8px above it. */
+.page-menu .menu-grid .menu-fields {
+    row-gap: 4px;
+}
+
+/* Leave 12px between the form fields and the Save/Delete buttons. */
+.page-menu .menu-grid .card-actions {
+    margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+    /* The full heading fits across the header without its own scrollbar. */
+    .logbook-page header > .shop-brand {
+        overflow: visible;
+    }
+
+    /* Keep the name swipeable for restaurants with longer names,
+       while hiding the small scroll indicator. */
+    .logbook-page header .shop-name {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+    }
+
+    .logbook-page header .shop-name::-webkit-scrollbar {
+        display: none;
+    }
+}

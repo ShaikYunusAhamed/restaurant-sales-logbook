@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter · Kadapa Logbook</title><link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="logbook-page page-counter">
+
+<header>
+    <strong class="shop-brand">
+        <span class="shop-name">Chicken Shawarma Nights</span>
+        <span class="shop-label"><span class="brand-slash">/</span> Logbook</span>
+    </strong>
+    <nav aria-label="Shop">
+        <a href="/" class="nav-counter">Counter</a>
+        <a href="/reports" class="nav-reports">Reports</a>
+        <a href="/menu" class="nav-menu">Menu</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="sign-out">Sign out</button>
+        </form>
+    </nav>
+</header>
+<main class="counter-main">
+    <h1>Counter</h1>
+    <div id="counter-notice">
+        <p id="status" role="status"></p>
+    </div>
+
+    <p th:if="${groups.isEmpty()}">
+        No menu items are available. Open Menu to make an item available.
+    </p>
+
+    <div class="category-shortcuts" aria-label="Jump to category">
+        <a th:each="group, pos : ${groups}"
+           th:href="|#counter-category-${pos.index}|"
+           th:text="${group.key}">
+        </a>
+    </div>
+
+    <section class="counter-category"
+             th:each="group, pos : ${groups}"
+             th:id="|counter-category-${pos.index}|">
+        <h2 th:text="${group.key}"></h2>
+
+        <div class="counter-items">
+            <article class="counter-item" th:each="item : ${group.value}">
+                <div>
+                    <strong th:text="${item.name}"></strong>
+                    <span th:text="|₹${item.price}|"></span>
+                </div>
+
+                <button type="button" class="counter-add"
+                        th:attr="data-id=${item.id},
+                                 data-name=${item.name},
+                                 data-price=${item.price},
+                                 aria-label=|Add ${item.name}|">
+                    + Add
+                </button>
+            </article>
+        </div>
+    </section>
+
+    <div id="cart-bar" class="cart-bar" hidden>
+        <strong id="cart-summary" aria-live="polite"></strong>
+        <button type="button" id="open-cart">View cart</button>
+    </div>
+
+    <dialog id="cart-dialog" aria-labelledby="cart-title">
+        <div class="cart-heading">
+            <h2 id="cart-title">Current sale</h2>
+            <button type="button" id="close-cart">Close</button>
+        </div>
+
+        <div id="cart-notice"></div>
+        <div id="cart"></div>
+
+        <div class="sum">
+            <strong>Total</strong>
+            <strong id="total">₹0</strong>
+        </div>
+
+        <form id="checkout" method="post" th:action="@{/sales}">
+            <fieldset>
+                <legend>Paid by</legend>
+                <label class="choice">
+                    <input type="radio" name="payment" value="Cash"> Cash
+                </label>
+                <label class="choice">
+                    <input type="radio" name="payment" value="UPI"> UPI
+                </label>
+            </fieldset>
+
+            <button id="record" class="primary" type="submit" disabled>
+                Record sale
+            </button>
+        </form>
+    </dialog>
+</main>
+
+<script th:src="@{/counter.js}"></script>
+</body>
+</html>

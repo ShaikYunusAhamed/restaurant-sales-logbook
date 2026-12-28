@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner login · Kadapa Logbook</title><link rel="stylesheet" href="/style.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            background:
+                linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)),
+    url("https://img.magnific.com/free-photo/crispy-golden-fried-chicken-pieces-dark-plate_84443-86761.jpg?semt=ais_hybrid&w=740&q=80") center / cover no-repeat;
+        }
+
+        main {
+            width: 100%;
+            max-width: 412px;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <div class="login-group">
+<h1>Owner login</h1>
+
+        <form class="panel login" method="post" th:action="@{/login}">
+<p th:if="${param.error}" role="alert">Check your username and password.</p>
+<label>Username<input name="username" autocomplete="username" required autofocus></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button class="primary">Sign in</button></form>
+    </div>
+</main>
+</body>
+</html>

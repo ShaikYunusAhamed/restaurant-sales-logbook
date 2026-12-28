@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sales report · Chicken Shawarma Nights Logbook</title>
+    <link rel="stylesheet" th:href="@{/style.css}" href="/style.css">
+
+    <style>
+        .page-reports nav[aria-label="Report period"] a[href$="OVERALL"] {
+            --period-bg: #493b24;
+            --period-text: #ffdfa1;
+        }
+
+        .report-today,
+        .report-calendar {
+            margin-block: 16px 20px;
+        }
+
+        .report-calendar {
+            max-width: 36rem;
+        }
+
+        .report-calendar-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .report-calendar-heading h2 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .report-calendar-heading a {
+            color: #ffdfa1;
+        }
+
+        .report-days {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .report-days > * {
+            display: grid;
+            place-items: center;
+            min-width: 0;
+        }
+
+        .report-weekday {
+            padding-block: 4px;
+            font-size: 0.8rem;
+            color: #d3cdc1;
+        }
+
+        .report-days a,
+        .report-days .future-day {
+            min-height: 40px;
+            border-radius: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .report-days a {
+            color: #faf5eb;
+            background: #37342f;
+            text-decoration: none;
+        }
+
+        .report-days a:hover {
+            background: #4b4740;
+        }
+
+        .report-days a[aria-current="date"] {
+            color: #392a14;
+            background: #ffdfa1;
+            font-weight: 700;
+        }
+
+        .report-days .future-day {
+            color: #aba69c;
+        }
+
+        .month-history {
+            overflow-x: auto;
+            background: #faf7f0;
+            color: #292622;
+            border-radius: 12px;
+        }
+
+        .month-history table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .month-history th,
+        .month-history td {
+            padding: 14px 16px;
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .month-history th:first-child,
+        .month-history td:first-child {
+            text-align: left;
+        }
+
+        .month-history th,
+        .month-history tr + tr td {
+            border-bottom: 1px solid #ded8ca;
+        }
+
+        .month-history a {
+            color: #24553d;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body class="logbook-page page-reports">
+<header>
+    <strong class="shop-brand">
+        <span class="shop-name">Chicken Shawarma Nights</span>
+        <span class="shop-label"><span class="brand-slash">/</span> Logbook</span>
+    </strong>
+
+    <nav aria-label="Shop">
+        <a th:href="@{/}" class="nav-counter">Counter</a>
+        <a th:href="@{/reports}" class="nav-reports" aria-current="page">Reports</a>
+        <a th:href="@{/menu}" class="nav-menu">Menu</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="sign-out">Sign out</button>
+        </form>
+    </nav>
+</header>
+
+<main>
+    <h1>Sales report</h1>
+
+    <nav aria-label="Report period">
+        <a th:href="@{/reports(period='TODAY')}"
+           th:classappend="${period == 'TODAY'} ? 'active'">Today</a>
+
+        <a th:href="@{/reports(period='WEEK')}"
+           th:classappend="${period == 'WEEK'} ? 'active'">This Week</a>
+
+        <a th:href="@{/reports(period='MONTH')}"
+           th:classappend="${period == 'MONTH'} ? 'active'">This Month</a>
+
+        <a th:href="@{/reports(period='OVERALL')}"
+           th:classappend="${period == 'OVERALL'} ? 'active'">Overall</a>
+    </nav>
+
+    <!-- Today uses the shop's local date supplied by the controller. -->
+    <p class="report-today" th:if="${period == 'TODAY'}">
+        <time th:datetime="${today}"
+              th:text="${#temporals.format(today, 'EEEE, dd MMMM yyyy')}"></time>
+    </p>
+
+    <!-- Week, current month, or a previous month opened from Overall. -->
+    <section class="report-calendar" th:if="${showDates}" aria-label="Choose a date">
+        <div class="report-calendar-heading">
+            <h2 th:if="${period == 'WEEK'}"
+                th:text="|${#temporals.format(periodStart, 'dd MMM')} – ${#temporals.format(periodLast, 'dd MMM yyyy')}|">
+            </h2>
+
+            <h2 th:unless="${period == 'WEEK'}"
+                th:text="${#temporals.format(periodStart, 'MMMM yyyy')}">
+            </h2>
+
+            <a th:if="${selectedDate != null}"
+               th:href="${archiveMonth != null}
+                        ? @{/reports(period=${period},month=${archiveMonth})}
+                        : @{/reports(period=${period})}"
+               th:text="${period == 'WEEK'} ? 'Show whole week' : 'Show whole month'">
+            </a>
+        </div>
+
+        <div class="report-days">
+            <span class="report-weekday">Mon</span>
+            <span class="report-weekday">Tue</span>
+            <span class="report-weekday">Wed</span>
+            <span class="report-weekday">Thu</span>
+            <span class="report-weekday">Fri</span>
+            <span class="report-weekday">Sat</span>
+            <span class="report-weekday">Sun</span>
+
+            <!-- Monday is column 1. The first day determines the month's alignment. -->
+            <th:block th:each="day, loop : ${dates}">
+                <a th:unless="${day.isAfter(today)}"
+                   th:style="${loop.first} ? |grid-column-start: ${day.dayOfWeek.value}|"
+                   th:href="${archiveMonth != null}
+                            ? @{/reports(period=${period},month=${archiveMonth},date=${day})}
+                            : @{/reports(period=${period},date=${day})}"
+                   th:attr="aria-current=${day.equals(selectedDate) ? 'date' : null},
+                            aria-label=${#temporals.format(day, 'EEEE, dd MMMM yyyy')}"
+                   th:text="${day.dayOfMonth}">
+                </a>
+
+                <span th:if="${day.isAfter(today)}"
+                      class="future-day"
+                      th:text="${day.dayOfMonth}">
+                </span>
+            </th:block>
+        </div>
+    </section>
+
+    <p id="status" role="status" th:text="${message}"></p>
+
+    <div class="stats">
+        <div class="panel stat-sales">
+            Orders
+            <strong th:text="${count}"></strong>
+        </div>
+        <div class="panel stat-cash">
+            Cash
+            <strong th:text="|₹${#numbers.formatDecimal(cash, 1, 'COMMA', 2, 'POINT')}|"></strong>
+        </div>
+        <div class="panel stat-upi">
+            UPI
+            <strong th:text="|₹${#numbers.formatDecimal(upi, 1, 'COMMA', 2, 'POINT')}|"></strong>
+        </div>
+        <div class="panel stat-total">
+            Total
+            <strong th:text="|₹${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}|"></strong>
+        </div>
+    </div>
+
+    <!-- Overall shows one row per recorded month, newest first. -->
+    <section th:if="${overview}">
+        <h2>Business by month</h2>
+        <p th:text="|Months with sales: ${activeMonths}|"></p>
+        <p th:if="${#lists.isEmpty(months)}">No orders recorded yet.</p>
+
+        <div class="month-history" th:unless="${#lists.isEmpty(months)}">
+            <table aria-label="Monthly sales totals">
+                <thead>
+                <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col">Orders</th>
+                    <th scope="col">Cash</th>
+                    <th scope="col">UPI</th>
+                    <th scope="col">Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="entry : ${months}" th:with="summary=${entry.totals()}">
+                    <td>
+                        <a th:href="@{/reports(period='OVERALL',month=${entry.month().toString()})}"
+                           th:text="${#temporals.format(entry.month().atDay(1), 'MMMM yyyy')}">
+                        </a>
+                    </td>
+                    <td th:text="${summary.count()}"></td>
+                    <td th:text="|₹${#numbers.formatDecimal(summary.cash(), 1, 'COMMA', 2, 'POINT')}|"></td>
+                    <td th:text="|₹${#numbers.formatDecimal(summary.upi(), 1, 'COMMA', 2, 'POINT')}|"></td>
+                    <td>
+                        <strong th:text="|₹${#numbers.formatDecimal(summary.total(), 1, 'COMMA', 2, 'POINT')}|"></strong>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Daily, weekly, and monthly views use the same order cards. -->
+    <section th:unless="${overview}">
+        <h2 th:text="${selectedDate == null}
+                     ? 'Sale history'
+                     : |Sale history · ${#temporals.format(selectedDate, 'dd MMM yyyy')}|">
+        </h2>
+
+        <p th:if="${#lists.isEmpty(rows)}">No sales in this period.</p>
+
+        <div class="order-grid">
+            <article class="panel order-card"
+                     th:each="sale : ${rows}"
+                     th:classappend="${sale.voided} ? 'is-voided' : ''">
+
+                <div class="receipt-heading">
+                    <div>
+                        <h3 th:text="|Order ${dailyOrderNumbers[sale.id]}|"></h3>
+                        <time class="receipt-time"
+                              th:text="${#temporals.format(sale.soldAt, 'dd MMM yyyy · hh:mm a')}">
+                        </time>
+                    </div>
+
+                    <div class="receipt-payment">
+                        <strong class="receipt-total"
+                                th:text="|₹${#numbers.formatDecimal(sale.total, 1, 'COMMA', 2, 'POINT')}|">
+                        </strong>
+                        <span class="payment-badge"
+                              th:classappend="${#strings.equalsIgnoreCase(sale.payment, 'UPI')}
+                                              ? 'payment-upi' : 'payment-cash'"
+                              th:text="${sale.payment}">
+                        </span>
+                    </div>
+                </div>
+
+                <table class="receipt-items" aria-label="Order items">
+                    <thead>
+                    <tr>
+                        <th scope="col">Qty</th>
+                        <th scope="col">Item</th>
+                        <th scope="col">Unit price</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="line : ${sale.lines}">
+                        <td><span class="receipt-qty" th:text="${line.quantity}"></span></td>
+                        <td th:text="${line.name}"></td>
+                        <td th:text="|₹${#numbers.formatDecimal(line.price, 1, 'COMMA', 2, 'POINT')}|"></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="receipt-footer">
+                    <strong th:if="${sale.voided}">Voided</strong>
+
+                    <form method="post" th:action="@{/sales/{id}/delete(id=${sale.id})}">
+                        <input type="hidden" name="period" th:value="${period}">
+                        <input th:if="${selectedDate != null}"
+                               type="hidden" name="date" th:value="${selectedDate}">
+                        <input th:if="${archiveMonth != null}"
+                               type="hidden" name="month" th:value="${archiveMonth}">
+
+                        <button type="submit" class="delete-sale"
+                                th:attr="aria-label=|Delete order ${dailyOrderNumbers[sale.id]}|">
+                            Delete sale
+                        </button>
+                    </form>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>
